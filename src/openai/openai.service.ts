@@ -24,7 +24,7 @@ export class OpenAIService {
     }
 
     /**
-     * Send a prompt to GPT-4o and return the assistant's reply.
+     * Send a prompt to GPT-6 Luna and return the assistant's reply.
      */
     async chatWithGPT({
         system,
@@ -38,14 +38,16 @@ export class OpenAIService {
     }: ChatOptions): Promise<string | null> {
         try {
             const response = await this.openai.chat.completions.create({
-                model: 'gpt-4o',
+                model: 'gpt-6-luna',
+                // Keep sampling controls available and avoid spending the output budget on reasoning.
+                reasoning_effort: 'none',
                 messages: [
                     { role: 'system', content: system },
                     { role: 'user', content: user },
                 ],
                 temperature,
                 top_p: topP,
-                max_tokens: maxTokens,
+                max_completion_tokens: maxTokens,
                 presence_penalty: presencePenalty,
                 frequency_penalty: frequencyPenalty,
                 response_format: { type: responseFormat },
